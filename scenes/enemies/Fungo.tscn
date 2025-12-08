@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://dujkcng3hkh3e"]
+
+[ext_resource type="Script" uid="uid://cbnrucpx7osr7" path="res://scripts/enemies/Fungo.gd" id="1_tetwd"]
+[ext_resource type="Texture2D" uid="uid://br2vm8vvjknxh" path="res://assets/sprites/enemies/Fungo.png" id="2_j1s0j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2hac7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j1s0j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tetwd"]
+
+[node name="Fungo" type="PathFollow2D" groups=["enemies"]]
+loop = false
+script = ExtResource("1_tetwd")
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2hac7")
+
+[node name="Body" type="CharacterBody2D" parent="." groups=["enemies"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+shape = SubResource("CircleShape2D_tetwd")
+
+[node name="HealthBar" type="Control" parent="."]
+top_level = true
+custom_minimum_size = Vector2(40, 5)
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 5.0
+grow_horizontal = 2
+pivot_offset = Vector2(20, 2.5)
+
+[node name="RedBackground" type="ColorRect" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8803072, 0, 0.25807896, 1)
+
+[node name="GreenFill" type="ColorRect" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)

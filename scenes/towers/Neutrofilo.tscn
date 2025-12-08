@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1avkwi6n6k16"]
+
+[ext_resource type="Script" uid="uid://bnd6q8xm81fyo" path="res://scripts/towers/Neutrofilo.gd" id="1_gv1y6"]
+[ext_resource type="Texture2D" uid="uid://baixpl6cxpy72" path="res://assets/sprites/towers/neutrofilo.png" id="2_1lrq8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bn6qc"]
+radius = 150.0
+
+[node name="Neutrofilo" type="Node2D"]
+script = ExtResource("1_gv1y6")
+
+[node name="TowerSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_1lrq8")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_bn6qc")
+
+[connection signal="body_shape_entered" from="DetectionArea" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="body_shape_exited" from="DetectionArea" to="." method="_on_area_2d_body_shape_exited"]

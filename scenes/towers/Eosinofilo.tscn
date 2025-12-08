@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://28ca00v0hddt"]
+
+[ext_resource type="Script" uid="uid://do43h55u0pcf4" path="res://scripts/towers/Eosinofilo.gd" id="1_ehohy"]
+[ext_resource type="Texture2D" uid="uid://7ppkqikow1l5" path="res://assets/sprites/towers/eosinofilo.png" id="2_6hlpe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bn6qc"]
+radius = 150.0
+
+[node name="Eosinofilo" type="Node2D"]
+script = ExtResource("1_ehohy")
+
+[node name="TowerSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_6hlpe")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_bn6qc")
+
+[connection signal="body_shape_entered" from="DetectionArea" to="." method="_on_area_2d_body_shape_entered"]
+[connection signal="body_shape_exited" from="DetectionArea" to="." method="_on_area_2d_body_shape_exited"]

@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://2ce3d1lee027"]
+
+[ext_resource type="Script" uid="uid://uqghocdxyfas" path="res://scripts/Enemy.gd" id="1_tt7e2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s7bn3"]
+radius = 15.0
+
+[node name="Enemy" type="PathFollow2D" groups=["enemies"]]
+loop = false
+script = ExtResource("1_tt7e2")
+
+[node name="DetectionArea" type="CharacterBody2D" parent="." groups=["enemies"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_s7bn3")
+
+[node name="HealthBar" type="Control" parent="."]
+top_level = true
+custom_minimum_size = Vector2(40, 5)
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 5.0
+grow_horizontal = 2
+pivot_offset = Vector2(20, 2.5)
+
+[node name="RedBackground" type="ColorRect" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8803072, 0, 0.25807896, 1)
+
+[node name="GreenFill" type="ColorRect" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)
